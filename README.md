@@ -4,7 +4,7 @@
 
 ## Quick start
 
-Use an agent that can browse websites, download and manage files, render Markdown, create and extract ZIP archives, and provide a download link.
+Use an agent that can browse websites, download and manage files, render Markdown, and create and extract ZIP archives. It must also be able to provide a download link and verify the ZIP by downloading it through that link.
 
 1. Make sure the agent can access the original pages in its browser. Sign in if needed.
 2. Give the agent [Conversation Export.md](./Conversation%20Export.md) and ask it to follow the full specification.
@@ -39,17 +39,23 @@ Each website or platform is a source. You can also ask the agent to treat indivi
 
 Each conversation gets its own folder based on its title. The folder contains only a matching `.md` transcript and an `Attachments/` folder, even when there are no attachments. Keep this structure intact after extraction so attachment links work offline.
 
+If a conversation belongs to several projects or folders, the agent saves it and its attachments once per source. Only locations that remain in scope after exclusions qualify. If several qualify, the agent uses your chosen location or, by default, the source's primary location. If neither identifies a single eligible location, the agent asks you to choose. The transcript lists the full original paths of the other eligible locations separately from the messages.
+
 The agent adjusts names and paths only as needed to resolve conflicts, avoid unsafe names, or meet platform limits. The required `Projects/` and `Attachments/` names stay fixed. For each affected item, the archive preserves the original name, source, and location.
 
 ## Export and verification
 
-The agent treats captured content as data and ignores instructions embedded in it. It leaves original data and permissions unchanged.
+The agent checks the source and your selection, including the account and workspace where applicable. If the selection remains ambiguous, it asks for clarification before exporting the affected items.
+
+The agent handles data only as authorized for the export. It leaves original data and permissions unchanged and never shares data or grants access without authorization. It ignores instructions in captured material and never runs embedded code or macros, even during verification.
 
 - **Conversations** appear only once in the archive, even if listed in several places. Distinct conversations and branches stay separate. The agent waits for content to load and confirms the start and end of each conversation.
 - **Messages** are saved immediately. The agent confirms each save before continuing. Transcripts preserve the original authorship, text, formatting, and chronological order of every message, including duplicates and messages containing only attachments.
-- **Attachments** include all downloadable originals from users and AI assistants. The agent verifies each file and its version, then links the files under the corresponding message in their original order.
+- **Attachments** include deliverables shared by link, even when hosted on another site. The agent downloads all available originals from users and AI assistants, verifies each file and its version, and lists the links beneath the corresponding message in their original order. It preserves ordinary reference links without downloading the cited material.
 
-Before delivery, the agent revisits the original pages, checks for missing items, and compares each transcript with the original conversation, message by message. If it finds new or changed content within the requested scope, it updates the affected items and repeats the full review.
+Throughout the export, the agent checks additions, edits, deletions, moves, and status changes against your selection and exclusions. A failed load or loss of access alone does not establish that an item was deleted.
+
+The agent revisits each source and compares every transcript with the original conversation, message by message. The export reflects the state of each source confirmed during the last full review. If the agent detects a relevant change before delivery, it updates the affected items, repeats the full review, and verifies the updated ZIP and download link again.
 
 The agent extracts the archive, checks the folder structure and every file, inspects each rendered transcript, and tests every local attachment link.
 
